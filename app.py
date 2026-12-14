@@ -7,7 +7,52 @@ st.set_page_config(
     page_icon="💎",
     layout="wide"
 )
+# AMARIS BRAND STYLING
+st.markdown("""
+<style>
 
+/* Background */
+.stApp {
+    background-color: #FFFFFF;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #171477 !important;
+    font-family: Georgia, serif !important;
+}
+
+/* Body text */
+p, label {
+    color: #222222;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #171477;
+    color: white;
+    border-radius: 0px;
+    border: 1px solid #171477;
+    padding: 12px 24px;
+}
+
+/* Button hover */
+.stButton > button:hover {
+    background-color: white;
+    color: #171477;
+    border: 1px solid #171477;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background-color: white;
+    border: 1px solid #E5E5E5;
+    padding: 18px;
+    border-radius: 0px;
+}
+
+</style>
+""", unsafe_allow_html=True)
 # ---------- Load AMARIS catalogue ----------
 @st.cache_data
 def load_catalogue():
@@ -36,7 +81,26 @@ except Exception as e:
 
 
 # ---------- Page heading ----------
-st.title("AMARIS JEWELS")
+st.markdown("""
+<div style="text-align:center; padding:25px 0 10px 0;">
+    <h1 style="
+        font-family: Georgia, serif;
+        letter-spacing: 12px;
+        font-size: 48px;
+        font-weight: 400;
+        color: #171477;
+    ">
+        AMARIS
+    </h1>
+    <p style="
+        letter-spacing: 3px;
+        font-size: 13px;
+        color: #555555;
+    ">
+        CUSTOMER INTELLIGENCE & PERSONALISED MARKETING
+    </p>
+</div>
+""", unsafe_allow_html=True)
 st.subheader("Customer Intelligence & Personalised Marketing Engine")
 st.write(
     "Enter a customer's demographics, spending characteristics and "
@@ -147,6 +211,7 @@ if generate:
     m2.metric("Spending profile", spending_group)
     m3.metric("Annual income", f"₹{annual_income:,.0f}")
     m4.metric("Available budget", f"₹{budget:,.0f}")
+    
 
     profile_col, interpretation_col = st.columns(2)
 
